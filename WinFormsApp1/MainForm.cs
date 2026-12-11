@@ -224,8 +224,7 @@ public partial class MainForm : Form
             //checkBox_Polina.CheckState = CheckState.Checked;//TODO: DEBUG
             if (checkBox_Polina.CheckState == CheckState.Checked)
             {//для Полины
-                if (audioSource == null
-                    && functions.GetStringFromSettings("[Shuminator_Enabled]") == "1")
+                if (audioSource == null && functions.GetStringFromSettings("[Shuminator_Enabled]") == "1")
                 {
                     //Start_NoiseDetector_executing = false;
                     //messageShown = false;                    
@@ -246,12 +245,19 @@ public partial class MainForm : Form
 
                     if (functions.GetDoubleFromSettings("[BlockTotal]") == 1)
                         Show_Message_To_Polina("TotalBlock" + functions.Parse_NotifyText(), "НАПОМИНАТОР! TotalBlock " + curWinTitle);
-                }
-                else
+                } else
                 {//не разрешенное время
-                    bool foundany = curWinTitle == "" || functions.CheckStringContainsInList(curWinTitle, functions.GetStringFromSettings("[ExcludeFromBlock]"));
-                    if (!foundany)
-                        Show_Message_To_Polina("Allowed time from " + dt_from.ToShortTimeString() + " to " + dt_to.ToShortTimeString() + functions.Parse_NotifyText(), "НАПОМИНАТОР! Allowed time " + curWinTitle);
+                    bool foundAnyAllowWork = curWinTitle == "" || functions.CheckStringContainsInList(curWinTitle, functions.GetStringFromSettings("[ExcludeFromBlock]"));
+                    if (foundAnyAllowWork == false)
+                    {
+                        var nonMinimizedWindows = WindowHelper.GetNonMinimizedWindowNames();
+                        if (nonMinimizedWindows != null && nonMinimizedWindows.Count > 0)
+                        {
+                            Add_TextBox_Log(nonMinimizedWindows.ToString(),EventLogEntryType.Information,"");
+                            Show_Message_To_Polina("Allowed time from " + dt_from.ToShortTimeString() + " to " + dt_to.ToShortTimeString() + functions.Parse_NotifyText(),
+                                "НАПОМИНАТОР! Allowed time " + curWinTitle +"|"+ nonMinimizedWindows.ToString());
+                        }  
+                    }
                 }
                 //блок по списку
                 if (functions.CheckStringContainsInList(curWinTitle, functions.GetStringFromSettings("[Blocklist]")))
