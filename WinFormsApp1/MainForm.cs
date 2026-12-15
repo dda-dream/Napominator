@@ -92,7 +92,7 @@ public partial class MainForm : Form
         globalMouseHook.Start();
 
         Add_TextBox_Log($"USERNAME: {USERNAME}", EventLogEntryType.Information, USERNAME);
-
+        Add_TextBox_Log($"Ver: 14.12.2026 22:39", EventLogEntryType.Information, "");
     }
 
     private void Button_StartStop_Click(object sender, EventArgs e)
@@ -251,11 +251,11 @@ public partial class MainForm : Form
                     if (foundAnyAllowWork == false)
                     {
                         var nonMinimizedWindows = WindowHelper.GetNonMinimizedWindowNames();
-                        if (nonMinimizedWindows != null && nonMinimizedWindows.Count > 0)
+                        Add_TextBox_Log("nonMinimizedWindows: " + string.Join(", ", nonMinimizedWindows), EventLogEntryType.Information, "");
+                        if (nonMinimizedWindows.Count > 0)
                         {
-                            Add_TextBox_Log(nonMinimizedWindows.ToString(),EventLogEntryType.Information,"");
                             Show_Message_To_Polina("Allowed time from " + dt_from.ToShortTimeString() + " to " + dt_to.ToShortTimeString() + functions.Parse_NotifyText(),
-                                "НАПОМИНАТОР! Allowed time " + curWinTitle +"|"+ nonMinimizedWindows.ToString());
+                                "НАПОМИНАТОР! Allowed time " + curWinTitle +"|"+ string.Join(", ", nonMinimizedWindows));
                         }  
                     }
                 }
